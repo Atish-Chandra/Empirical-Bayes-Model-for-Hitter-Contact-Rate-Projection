@@ -1,0 +1,51 @@
+
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║   NYC RENTAL HOUSING INVESTIGATION — SUMMARY REPORT                ║
+  ║   Generated: 2026-05-15 19:09                                    ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+
+  DATASET OVERVIEW
+  ─────────────────
+  Buildings analyzed : 15
+  Boroughs covered   : Manhattan, Bronx, Brooklyn, Queens, Staten Island
+  Violations loaded  : 70
+  Complaints loaded  : 71
+  Rent stab. records : 90 (15 buildings × 6 years, 2019–2024)
+
+  ── FINDING 1: BAD ACTOR SCORING ────────────────────────────────────────
+  Landlords flagged as TIER 1 (Immediate Investigation):
+    • Apex Holdings LLC — composite score: 93.8
+
+  Landlords flagged as TIER 2 (Enhanced Monitoring):
+    • Rivera Realty Inc — composite score: 54.0
+• SI Housing LLC — composite score: 51.1
+
+  ── FINDING 2: RENT DEREGULATION ────────────────────────────────────────
+  Buildings with CRITICAL deregulation (>50% stabilized unit loss, 2019–2024):
+    • 200 Grand Concourse (Apex Holdings LLC) — -69.23% change
+• 100 E 170th St (Apex Holdings LLC) — -66.67% change
+• 300 Tremont Ave (Apex Holdings LLC) — -64.29% change
+
+  Buildings with HIGH deregulation (30–50% loss):
+    None
+
+  ── FINDING 3: GEOGRAPHIC COMPLAINT CLUSTERING ──────────────────────────
+  Highest complaint density ZIP: 10301 (Staten Island)
+    Complaints per unit : 0.07
+    Buildings affected  : 1
+    % of all complaints : 4.2%
+
+  ── FINDING 4: COMPLAINT RESOLUTION ─────────────────────────────────────
+  Borough with lowest complaint resolution rate: Bronx
+    Resolution rate : 37.5%
+    Unresolved      : 25 of 40 complaints
+
+  ── RECOMMENDED NEXT STEPS ───────────────────────────────────────────────
+  1. Request DHCR rent rolls for Tier 1 landlords to confirm deregulation
+  2. Cross-reference HPD violation data with ACRIS deed transfers
+  3. Subpoena building management records for 2001001, 2001002, 2001003
+  4. Map Tier 1 buildings against tenant harassment complaint history
+
+  OUTPUT FILES
+  ─────────────
+  All results exported to: /mnt/user-data/outputs/nyc-rental-investigation/outputs/

@@ -1,0 +1,9 @@
+owner_name,borough,total_violations,class_c_count,class_b_count,open_violations,open_rate_pct,avg_days_open,buildings_affected
+Apex Holdings LLC,Bronx,27,18,8,24,88.9,852.0,3
+Rivera Realty Inc,Bronx,13,5,6,7,53.8,432.0,2
+BK Real Estate Group,Brooklyn,9,3,4,2,22.2,174.0,2
+Midtown Assets LLC,Manhattan,6,2,3,1,16.7,89.0,2
+Greenpoint Partners,Brooklyn,5,0,3,0,0.0,49.0,2
+Queens Property Group,Queens,5,1,3,1,20.0,120.0,2
+SI Housing LLC,Staten Island,3,1,1,1,33.3,118.0,1
+West Side Holdings,Manhattan,2,0,1,0,0.0,66.0,1

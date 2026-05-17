@@ -1,0 +1,118 @@
+# 
+# DATA SOURCES — NYC Rental Housing Investigation Pipeline
+# All links verified as of 2025. All free, no login required for basic access.
+# 
+
+
+# 
+# 1. HPD HOUSING MAINTENANCE CODE VIOLATIONS
+# 
+Dataset page  : https://data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Violations/wvxf-dwi5
+API endpoint  : https://data.cityofnewyork.us/resource/wvxf-dwi5.json
+Direct CSV    : https://data.cityofnewyork.us/api/views/wvxf-dwi5/rows.csv?accessType=DOWNLOAD
+Documentation : https://data.cityofnewyork.us/api/views/wvxf-dwi5/files/metadata
+Update freq   : Daily
+Size          : ~6 million rows
+Key columns   : violationid, bbl, boro, class (A/B/C), novdescription,
+                novissuedate, currentstatus, violationstatus, ownername, postcode
+
+Sample API call (first 5 Bronx Class C violations):
+https://data.cityofnewyork.us/resource/wvxf-dwi5.json?$where=boro=%27BRONX%27%20AND%20class=%27C%27&$limit=5&$order=novissuedate%20DESC
+
+
+# 
+# 2. HPD HOUSING MAINTENANCE CODE COMPLAINTS (311-routed)
+# 
+Dataset page  : https://data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Complaints/uwyv-629c
+API endpoint  : https://data.cityofnewyork.us/resource/uwyv-629c.json
+Direct CSV    : https://data.cityofnewyork.us/api/views/uwyv-629c/rows.csv?accessType=DOWNLOAD
+Update freq   : Daily
+Size          : ~4 million rows
+Key columns   : complaintid, bbl, borough, postcode, opendate, closedate,
+                status, type, majorcategoryid
+
+Sample API call (recent open Bronx complaints):
+https://data.cityofnewyork.us/resource/uwyv-629c.json?$where=borough=%27BRONX%27%20AND%20status=%27Open%27&$limit=5&$order=opendate%20DESC
+
+
+# 
+# 3. NYC MapPLUTO — BUILDING & OWNER INFORMATION
+# 
+Dataset page  : https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-PLUTO-/64uk-42ks
+API endpoint  : https://data.cityofnewyork.us/resource/64uk-42ks.json
+Direct CSV    : https://data.cityofnewyork.us/api/views/64uk-42ks/rows.csv?accessType=DOWNLOAD
+DCP download  : https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page
+Update freq   : ~Quarterly (aligned with DCP releases)
+Size          : ~800,000 rows (one per tax lot)
+Key columns   : bbl, address, borough, zipcode, ownername, bldgclass,
+                yearbuilt, unitstotal, unitsres, lotarea
+
+Sample API call (Bronx residential buildings):
+https://data.cityofnewyork.us/resource/64uk-42ks.json?$where=borough=%27BX%27%20AND%20unitsres%20%3E%200&$limit=5
+
+
+# 
+# 4. DHCR RENT STABILIZATION UNIT COUNTS  ← Manual download (no live API)
+# 
+Main page     : https://rentguidelinesboard.cityofnewyork.us/resources/rent-stabilized-building-lists/
+2024 list     : https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2024/10/2024-DHCR-Rent-Stabilized-Building-List.xlsx
+2023 list     : https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2023/10/2023-DHCR-Rent-Stabilized-Building-List.xlsx
+2022 list     : https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2022/10/2022-DHCR-Rent-Stabilized-Building-List.xlsx
+2021 list     : https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2021/10/2021-DHCR-Rent-Stabilized-Building-List.xlsx
+2020 list     : https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2020/10/2020-DHCR-Rent-Stabilized-Building-List.xlsx
+2019 list     : https://rentguidelingsboard.cityofnewyork.us/wp-content/uploads/2019/10/2019-DHCR-Rent-Stabilized-Building-List.xlsx
+
+Instructions  : Download each file → rename to dhcr_YYYY.xlsx → place in data/dhcr/
+Key columns   : BBL (borough-block-lot), UC20XX (unit count for that year)
+Update freq   : Annual (October each year)
+Size          : ~55,000–60,000 buildings per year
+
+
+# 
+# 5. SUPPLEMENTARY / RELATED SOURCES (not used in this pipeline but relevant)
+# 
+
+# NYC Public Advocate "Worst Landlord Watchlist" (annual, pre-scored)
+https://www.landlordwatchlist.com/
+https://advocate.nyc.gov/reports/worst-landlords-watchlist/
+
+# HPD Building Registrations (owner contact info)
+Dataset page  : https://data.cityofnewyork.us/Housing-Development/Multiple-Dwelling-Registrations/tesw-yqqr
+API endpoint  : https://data.cityofnewyork.us/resource/tesw-yqqr.json
+
+# NYC ACRIS — Property deed/transfer history (catch shell company transfers)
+Dataset page  : https://data.cityofnewyork.us/City-Government/ACRIS-Real-Property-Master/bnx9-e6tj
+API endpoint  : https://data.cityofnewyork.us/resource/bnx9-e6tj.json
+
+# HPD Litigation (housing court actions against landlords)
+Dataset page  : https://data.cityofnewyork.us/Housing-Development/Housing-Litigations/59kj-x8nc
+API endpoint  : https://data.cityofnewyork.us/resource/59kj-x8nc.json
+
+# Socrata Developer Docs (how to build API queries)
+https://dev.socrata.com/docs/queries/
+https://dev.socrata.com/foundry/data.cityofnewyork.us/wvxf-dwi5
+
+# Free Socrata App Token signup (removes throttling)
+https://data.cityofnewyork.us/signup
+
+
+# 
+# HOW THE SOCRATA API WORKS (quick reference)
+# 
+# Base URL pattern:
+#   https://data.cityofnewyork.us/resource/{DATASET_ID}.json
+#
+# SoQL query parameters (same logic as SQL):
+#   $select  = columns to return           (like SELECT)
+#   $where   = filter rows                 (like WHERE)
+#   $limit   = max rows (default 1000)     (like LIMIT)
+#   $offset  = pagination start            (like OFFSET)
+#   $order   = sort column + direction     (like ORDER BY)
+#   $group   = group by column             (like GROUP BY)
+#
+# Example — Bronx Class C violations since 2023:
+#   https://data.cityofnewyork.us/resource/wvxf-dwi5.json
+#     ?$where=boro='BRONX' AND class='C' AND novissuedate > '2023-01-01'
+#     &$limit=1000
+#     &$order=novissuedate DESC
+#     &$select=violationid,bbl,novissuedate,novdescription,ownername

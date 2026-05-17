@@ -1,0 +1,6 @@
+pandas>=2.0
+matplotlib>=3.7
+plotly>=5.18
+requests>=2.31       # for Socrata API calls in ingest_real_data.py
+sodapy>=2.2          # optional Socrata client (alternative to raw requests)
+openpyxl>=3.1        # for reading DHCR .xlsx files

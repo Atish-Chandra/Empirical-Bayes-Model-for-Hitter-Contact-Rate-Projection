@@ -1,0 +1,6 @@
+borough,total_complaints,resolved,unresolved,resolution_rate_pct,buildings_with_complaints
+Bronx,40,15,25,37.5,5
+Staten Island,3,2,1,66.7,1
+Brooklyn,15,12,3,80.0,4
+Queens,5,4,1,80.0,2
+Manhattan,8,7,1,87.5,3

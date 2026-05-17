@@ -1,0 +1,16 @@
+bbl,address,borough,owner_name,stabilized_units_2019,stabilized_units_2024,stabilized_unit_change,pct_stabilized_change,deregulation_flag
+2001002,200 Grand Concourse,Bronx,Apex Holdings LLC,26,8,-18,-69.23,CRITICAL — >50% loss
+2001001,100 E 170th St,Bronx,Apex Holdings LLC,18,6,-12,-66.67,CRITICAL — >50% loss
+2001003,300 Tremont Ave,Bronx,Apex Holdings LLC,14,5,-9,-64.29,CRITICAL — >50% loss
+2001004,400 Southern Blvd,Bronx,Rivera Realty Inc,20,15,-5,-25.0,MODERATE — 15-30% loss
+2001005,500 Boston Rd,Bronx,Rivera Realty Inc,17,13,-4,-23.53,MODERATE — 15-30% loss
+4001001,1000 Jamaica Ave,Queens,Queens Property Group,19,16,-3,-15.79,MODERATE — 15-30% loss
+1001001,123 W 110th St,Manhattan,Midtown Assets LLC,20,17,-3,-15.0,MODERATE — 15-30% loss
+1001002,456 W 145th St,Manhattan,Midtown Assets LLC,15,13,-2,-13.33,Normal attrition
+1001003,789 Riverside Dr,Manhattan,West Side Holdings,28,25,-3,-10.71,Normal attrition
+3001002,700 Flatbush Ave,Brooklyn,BK Real Estate Group,22,20,-2,-9.09,Normal attrition
+5001001,1200 Victory Blvd,Staten Island,SI Housing LLC,11,10,-1,-9.09,Normal attrition
+3001001,600 Atlantic Ave,Brooklyn,BK Real Estate Group,26,24,-2,-7.69,Normal attrition
+3001004,900 Knickerbocker Ave,Brooklyn,Greenpoint Partners,14,13,-1,-7.14,Normal attrition
+4001002,1100 Hillside Ave,Queens,Queens Property Group,15,14,-1,-6.67,Normal attrition
+3001003,800 Myrtle Ave,Brooklyn,Greenpoint Partners,18,17,-1,-5.56,Normal attrition

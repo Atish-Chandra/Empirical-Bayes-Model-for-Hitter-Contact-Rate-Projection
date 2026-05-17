@@ -1,0 +1,14 @@
+zip,borough,complaint_count,open_complaints,buildings_affected,total_units_in_zip,complaints_per_building,complaints_per_unit,running_total,pct_of_all,density_rank
+10301,Staten Island,3,1,1,42,3.0,0.07,3,4.2,1
+10457,Bronx,6,4,1,90,6.0,0.07,9,8.5,1
+10031,Manhattan,2,0,1,36,2.0,0.06,11,2.8,3
+11221,Brooklyn,6,1,2,108,3.0,0.06,17,8.5,3
+11433,Queens,2,0,1,36,2.0,0.06,19,2.8,3
+10455,Bronx,7,3,1,154,7.0,0.05,26,9.9,6
+10460,Bronx,6,3,1,114,6.0,0.05,32,8.5,6
+11432,Queens,3,1,1,66,3.0,0.05,35,4.2,6
+10026,Manhattan,4,1,1,96,4.0,0.04,39,5.6,9
+10456,Bronx,21,15,2,492,10.5,0.04,60,29.6,9
+11225,Brooklyn,4,1,1,100,4.0,0.04,64,5.6,9
+10032,Manhattan,2,0,1,64,2.0,0.03,66,2.8,12
+11217,Brooklyn,5,1,1,150,5.0,0.03,71,7.0,12
